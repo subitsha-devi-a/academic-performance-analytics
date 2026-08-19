@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Report</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        .header {
+            background: linear-gradient(
+                135deg,
+                #087f8c,
+                #00a6b2
+            );
+            color: white;
+            padding: 25px 50px;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow:
+                0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .detail {
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        .label {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .value {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 7px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .summary-box {
+            padding: 22px;
+            border-radius: 12px;
+            background: #eefafa;
+            text-align: center;
+        }
+
+        .summary-box h3 {
+            margin: 0;
+            color: #6b7280;
+        }
+
+        .summary-value {
+            font-size: 30px;
+            font-weight: bold;
+            color: #087f8c;
+            margin-top: 10px;
+        }
+
+        .risk {
+            background: #fff3cd;
+        }
+
+        .risk .summary-value {
+            color: #b58105;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #087f8c;
+            color: white;
+            padding: 13px;
+            text-align: left;
+        }
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .back {
+            display: inline-block;
+            padding: 11px 20px;
+            background: #087f8c;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .not-found {
+            text-align: center;
+            padding: 50px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #6b7280;
+        }
+
+        @media(max-width: 800px) {
+
+            .details,
+            .summary {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 550px) {
+
+            .details,
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<div class="header">
+
+    <h1>
+        Individual Student Report
+    </h1>
+
+    <p>
+        Academic Performance Analytics System
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+{% if found %}
+
+
+    <!-- STUDENT DETAILS -->
+
+    <div class="card">
+
+        <h2>
+            {{ student_name }}
+        </h2>
+
+        <div class="details">
+
+
+            <div class="detail">
+
+                <div class="label">
+                    Student ID
+                </div>
+
+                <div class="value">
+                    {{ student_id }}
+                </div>
+
+            </div>
+
+
+            <div class="detail">
+
+                <div class="label">
+                    Department
+                </div>
+
+                <div class="value">
+                    {{ department }}
+                </div>
+
+            </div>
+
+
+            <div class="detail">
+
+                <div class="label">
+                    Semester
+                </div>
+
+                <div class="value">
+                    {{ semester }}
+                </div>
+
+            </div>
+
+
+            <div class="detail">
+
+                <div class="label">
+                    Attendance
+                </div>
+
+                <div class="value">
+                    {{ attendance }}%
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- SUMMARY -->
+
+    <div class="summary">
+
+
+        <div class="summary-box">
+
+            <h3>
+                Overall Average
+            </h3>
+
+            <div class="summary-value">
+                {{ average }}
+            </div>
+
+        </div>
+
+
+        <div class="summary-box">
+
+            <h3>
+                Performance
+            </h3>
+
+            <div class="summary-value">
+                {{ performance }}
+            </div>
+
+        </div>
+
+
+        <div class="summary-box risk">
+
+            <h3>
+                Early Warning
+            </h3>
+
+            <div class="summary-value">
+                {{ risk }}
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- SUBJECT DETAILS -->
+
+    <div class="card">
+
+        <h2>
+            Subject-wise Performance
+        </h2>
+
+        <p>
+            Only the subjects belonging to this
+            student are displayed.
+        </p>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Subject
+                    </th>
+
+                    <th>
+                        Internal Marks
+                    </th>
+
+                    <th>
+                        Assignment Marks
+                    </th>
+
+                    <th>
+                        Final Marks
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for subject in subjects %}
+
+                <tr>
+
+                    <td>
+                        {{ subject["Subject"] }}
+                    </td>
+
+                    <td>
+                        {{ subject["Internal_Marks"] }}
+                    </td>
+
+                    <td>
+                        {{ subject["Assignment_Marks"] }}
+                    </td>
+
+                    <td>
+                        {{ subject["Marks"] }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+{% else %}
+
+
+    <div class="card not-found">
+
+        <h2>
+            Student Not Found
+        </h2>
+
+        <p>
+            No student was found with ID:
+            <strong>{{ student_id }}</strong>
+        </p>
+
+        <a
+            href="/teacher"
+            class="back"
+        >
+            Back to Teacher Dashboard
+        </a>
+
+    </div>
+
+
+{% endif %}
+
+
+</div>
+
+
+<div class="footer">
+
+    Academic Performance Analytics System
+
+</div>
+
+
+</body>
+
+</html>

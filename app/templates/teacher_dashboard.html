@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Teacher Dashboard</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #1d4ed8
+            );
+
+            color: white;
+            padding: 25px 45px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .header p {
+            margin-top: 8px;
+            opacity: 0.9;
+        }
+
+        /* CONTAINER */
+
+        .container {
+            width: 92%;
+            max-width: 1250px;
+            margin: 30px auto;
+        }
+
+        /* CARD */
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 5px 20px rgba(
+                    0,
+                    0,
+                    0,
+                    0.08
+                );
+        }
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+        /* UPLOAD */
+
+        .upload-box {
+            border: 2px dashed #2563eb;
+            padding: 25px;
+            border-radius: 12px;
+            background: #f8fbff;
+        }
+
+        input[type="file"] {
+            padding: 12px;
+            width: 70%;
+        }
+
+        button {
+            border: none;
+            background: #2563eb;
+            color: white;
+
+            padding: 12px 22px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+
+            border-radius: 14px;
+
+            box-shadow:
+                0 5px 20px rgba(
+                    0,
+                    0,
+                    0,
+                    0.07
+                );
+        }
+
+        .stat-title {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .stat-value {
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 8px;
+            color: #2563eb;
+        }
+
+        /* CHARTS */
+
+        .charts {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 25px;
+        }
+
+        .chart-card {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 20px rgba(
+                    0,
+                    0,
+                    0,
+                    0.08
+                );
+        }
+
+        .chart-card h2 {
+            margin-top: 0;
+        }
+
+        .chart-card img {
+            width: 100%;
+            max-height: 430px;
+            object-fit: contain;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+
+            padding: 13px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+        }
+
+        /* SUBJECT TABLE */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        /* ERROR */
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+
+            padding: 15px;
+
+            border-radius: 8px;
+
+            margin-bottom: 20px;
+        }
+
+        /* TOP PERFORMER */
+
+        .top {
+            color: #059669;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+
+            padding: 25px;
+
+            color: #6b7280;
+
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            .stats {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .charts {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            input[type="file"] {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <h1>Teacher Dashboard</h1>
+
+    <p>
+        Academic Performance Analytics System
+    </p>
+
+</div>
+
+
+<div class="container">
+
+
+    <!-- ERROR -->
+
+    {% if error %}
+
+    <div class="error">
+
+        {{ error }}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- UPLOAD -->
+
+    <div class="card">
+
+        <h2>
+            Upload Class Performance Data
+        </h2>
+
+        <p>
+            Upload the complete class marks file
+            in CSV or Excel format.
+        </p>
+
+        <div class="upload-box">
+
+            <form
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <input
+                    type="file"
+                    name="file"
+                    accept=".csv,.xlsx,.xls"
+                    required
+                >
+
+                <button type="submit">
+
+                    Upload & Analyse
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    {% if result %}
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Total Students
+            </div>
+
+            <div class="stat-value">
+
+                {{ result.total_students }}
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Class Average
+            </div>
+
+            <div class="stat-value">
+
+                {{ result.class_average }}
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Pass Percentage
+            </div>
+
+            <div class="stat-value">
+
+                {{ result.pass_percentage }}%
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-title">
+                Top Performer
+            </div>
+
+            <div class="stat-value top">
+
+                {{ result.top_student_id }}
+
+            </div>
+
+            <small>
+
+                Average:
+                {{ result.top_score }}
+
+            </small>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- CHARTS -->
+
+    <div class="charts">
+
+
+        <div class="chart-card">
+
+            <h2>
+                Subject-wise Average
+            </h2>
+
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='charts/subject_average.png'
+                ) }}"
+                alt="Subject Average Chart"
+            >
+
+        </div>
+
+
+        <div class="chart-card">
+
+            <h2>
+                Performance Distribution
+            </h2>
+
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='charts/performance_distribution.png'
+                ) }}"
+                alt="Performance Distribution Chart"
+            >
+
+        </div>
+
+
+    </div>
+
+
+    <!-- SUBJECT AVERAGES -->
+
+    <div class="card">
+
+        <h2>
+            Subject Performance
+        </h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Subject
+                    </th>
+
+                    <th>
+                        Class Average
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for subject, average
+                   in result.subject_averages.items() %}
+
+                <tr>
+
+                    <td>
+                        {{ subject }}
+                    </td>
+
+                    <td>
+                        {{ average }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    {% endif %}
+
+
+    <!-- SEARCH STUDENT -->
+
+    <div class="card">
+
+        <h2>
+            Search Individual Student
+        </h2>
+
+        <p>
+            Enter the Student ID to view
+            the student's academic details.
+        </p>
+
+
+        <form
+            action="{{ url_for('student_search') }}"
+            method="POST"
+            class="search-box"
+        >
+
+            <input
+                type="text"
+                name="student_id"
+                placeholder="Enter Student ID"
+                required
+            >
+
+            <button type="submit">
+
+                Search Student
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+    Academic Performance Analytics System
+
+</div>
+
+
+</body>
+
+</html>
